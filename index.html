@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Trust Shop — Law Abiding Spirit 508</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D48B;
+    --gold-dark: #8B6914;
+    --gold-glow: rgba(201, 168, 76, 0.15);
+    --royal-black: #060608;
+    --royal-deep: #0B0A12;
+    --royal-mid: #12101E;
+    --cream: #F5E6C8;
+    --ivory: #FFFBF0;
+    --burgundy: #6B1D2A;
+    --text-dim: rgba(245, 230, 200, 0.5);
+    --text-body: rgba(245, 230, 200, 0.8);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--royal-black);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 30px rgba(201,168,76,0.2), 0 0 60px rgba(201,168,76,0.1); }
+    50% { box-shadow: 0 0 40px rgba(201,168,76,0.35), 0 0 80px rgba(201,168,76,0.15); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes expandLine {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  @keyframes rotateOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(107,29,42,0.08) 0%, transparent 50%),
+      linear-gradient(180deg, var(--royal-black) 0%, var(--royal-deep) 50%, var(--royal-black) 100%);
+  }
+
+  /* Decorative orbital ring */
+  .hero-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 500px;
+    height: 500px;
+    margin: -250px 0 0 -250px;
+    border: 1px solid rgba(201,168,76,0.06);
+    border-radius: 50%;
+    animation: rotateOrbit 120s linear infinite;
+  }
+  .hero-orbit::after {
+    content: '✦';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    color: var(--gold);
+    font-size: 10px;
+    opacity: 0.4;
+  }
+  .hero-orbit-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 650px;
+    height: 650px;
+    margin: -325px 0 0 -325px;
+    border: 1px solid rgba(201,168,76,0.03);
+    border-radius: 50%;
+    animation: rotateOrbit 180s linear infinite reverse;
+  }
+
+  /* Diamond pattern behind hero */
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+
+  .hero-crown {
+    font-size: 56px;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.5));
+    animation: fadeIn 1s ease, float 4s ease-in-out infinite;
+    animation-delay: 0s, 1s;
+  }
+
+  .hero-pretitle {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 10px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(48px, 10vw, 96px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1.05;
+    text-shadow: 0 0 60px rgba(201,168,76,0.25);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-title span {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 400;
+    letter-spacing: 12px;
+    color: var(--gold-light);
+    margin-top: 8px;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 32px auto;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.8s forwards;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-body);
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .hero-price {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(52px, 10vw, 80px);
+    font-weight: 700;
+    color: var(--cream);
+    text-shadow: 0 0 50px rgba(201,168,76,0.4);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+  .hero-price .dollar {
+    font-size: 0.5em;
+    vertical-align: super;
+    margin-right: 2px;
+    color: var(--gold);
+  }
+
+  .hero-cta {
+    margin-top: 36px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.4s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    margin: 10px auto 0;
+  }
+
+  /* ===== CTA BUTTON ===== */
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--royal-black);
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold));
+    background-size: 200% 100%;
+    padding: 18px 50px;
+    position: relative;
+    transition: all 0.4s ease;
+    animation: shimmer 4s ease-in-out infinite;
+    cursor: pointer;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(201,168,76,0.3);
+    letter-spacing: 7px;
+  }
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--gold);
+    opacity: 0.3;
+    transition: opacity 0.3s;
+  }
+  .cta-btn:hover::before { opacity: 0.6; }
+
+  /* ===== SECTION SHARED ===== */
+  section {
+    position: relative;
+    padding: 100px 24px;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    text-shadow: 0 0 30px rgba(201,168,76,0.15);
+  }
+
+  .section-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 50px;
+  }
+
+  /* ===== WHAT'S INCLUDED ===== */
+  .included-section {
+    background:
+      radial-gradient(ellipse 50% 40% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 70%),
+      linear-gradient(180deg, var(--royal-black), var(--royal-deep), var(--royal-black));
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+  }
+  @media (max-width: 700px) {
+    .feature-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+
+  .feature-card {
+    position: relative;
+    padding: 40px 32px;
+    border: 1px solid rgba(201,168,76,0.15);
+    background: rgba(201,168,76,0.02);
+    transition: all 0.4s ease;
+  }
+  .feature-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.04);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .feature-card .card-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 10px rgba(201,168,76,0.3));
+  }
+
+  .feature-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .feature-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--text-body);
+    line-height: 1.7;
+  }
+
+  /* Corner accent on cards */
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-top: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+    opacity: 0.3;
+    transition: opacity 0.3s;
+  }
+  .feature-card:hover::before { opacity: 0.6; }
+  .feature-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border-bottom: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+    opacity: 0.3;
+    transition: opacity 0.3s;
+  }
+  .feature-card:hover::after { opacity: 0.6; }
+
+  /* ===== QUOTE / AUTHORITY ===== */
+  .authority-section {
+    background: var(--royal-black);
+    text-align: center;
+    padding: 120px 24px;
+  }
+
+  .authority-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 0 auto 30px;
+  }
+
+  .authority-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 20px;
+  }
+
+  .authority-attribution {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ===== FINAL CTA SECTION ===== */
+  .final-cta-section {
+    position: relative;
+    text-align: center;
+    padding: 120px 24px 100px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      linear-gradient(180deg, var(--royal-deep), var(--royal-black));
+  }
+
+  .final-price {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(56px, 12vw, 100px);
+    font-weight: 700;
+    color: var(--cream);
+    text-shadow: 0 0 60px rgba(201,168,76,0.4);
+    margin-bottom: 12px;
+  }
+  .final-price .dollar {
+    font-size: 0.45em;
+    vertical-align: super;
+    color: var(--gold);
+  }
+
+  .final-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--text-dim);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+
+  .final-seal {
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 50px auto 0;
+    position: relative;
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  .final-seal::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+  }
+  .final-seal .seal-icon {
+    font-size: 36px;
+    filter: drop-shadow(0 0 15px rgba(201,168,76,0.4));
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    background: var(--royal-black);
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  footer .footer-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  footer .footer-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  footer .footer-note a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .hero { padding: 80px 20px; }
+    .cta-btn { padding: 16px 36px; font-size: 11px; letter-spacing: 4px; }
+    section { padding: 70px 20px; }
+    .feature-card { padding: 30px 24px; }
+    .hero-orbit, .hero-orbit-2 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-orbit"></div>
+  <div class="hero-orbit-2"></div>
+  <div class="hero-content">
+    <div class="hero-crown">👑</div>
+    <div class="hero-pretitle">Law Abiding Spirit 508 Presents</div>
+    <h1 class="hero-title">
+      The Trust Shop
+      <span>Complete Estate Foundation</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">
+      Your private trust structure, precious metals, and full legal education — assembled in one sovereign package.
+    </p>
+    <div class="hero-price"><span class="dollar">$</span>950</div>
+    <div class="hero-cta">
+      <a href="https://www.zeffy.com/en-US/ticketing/trust-shop" target="_blank" class="cta-btn">Secure Your Legacy</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Discover What Awaits</div>
+</div>
+
+<!-- ===== WHAT'S INCLUDED ===== -->
+<section class="included-section">
+  <div class="section-inner">
+    <div class="animate-on-scroll">
+      <div class="section-label">Your Package Contains</div>
+      <h2 class="section-title">What's Inside</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="feature-grid">
+
+      <div class="feature-card animate-on-scroll">
+        <div class="card-icon">🥇</div>
+        <h3>Gold & Silver Coins</h3>
+        <p>Physical precious metal assets to establish the corpus of your trust. Real metal. Real value. The foundation every serious estate requires.</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="card-icon">📜</div>
+        <h3>100-Provision Trust</h3>
+        <p>A comprehensive private trust instrument with 100 carefully drafted provisions covering formation, administration, powers, duties, beneficiary rights, and protections. Not a template — a fully structured instrument.</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="card-icon">📖</div>
+        <h3>Foundations Module</h3>
+        <p>An educational course covering the foundational principles of trust law, trust structure, and the legal framework behind your instrument. Understand what you hold and why it matters.</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="card-icon">🎓</div>
+        <h3>Advanced Module</h3>
+        <p>Deeper education covering suretyship, equitable remedies, trust administration, and court procedures. Move from understanding to execution.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUTHORITY QUOTE ===== -->
+<section class="authority-section">
+  <div class="section-inner animate-on-scroll">
+    <div class="authority-quote">
+      "Knowledge without structure is noise. The Trust Shop is where education meets execution."
+    </div>
+    <div class="authority-line"></div>
+    <div class="authority-attribution">Law Abiding Spirit 508</div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta-section">
+  <div class="section-inner">
+    <div class="animate-on-scroll">
+      <div class="section-label">One Package • Everything You Need</div>
+      <div class="final-price"><span class="dollar">$</span>950</div>
+      <div class="final-desc">Gold & Silver Coins · 100-Provision Trust · Foundations Module · Advanced Module</div>
+      <a href="https://www.zeffy.com/en-US/ticketing/trust-shop" target="_blank" class="cta-btn">Purchase Now on Zeffy</a>
+    </div>
+    <div class="final-seal animate-on-scroll">
+      <span class="seal-icon">👑</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-brand">Law Abiding Spirit 508</div>
+  <div class="footer-note">
+    All sales are final. No refunds. This is an educational product.<br>
+    For questions, <a href="https://www.zeffy.com/en-US/ticketing/trust-shop">contact us</a> before purchasing.
+  </div>
+</footer>
+
+<!-- ===== SCROLL ANIMATION JS ===== -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        // Stagger the animations slightly
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.animate-on-scroll').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 150; // stagger within groups
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
